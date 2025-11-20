@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: companies-directory-backend
+    env: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 16.17.0
+      - key: MONGODB_URI
+        fromDatabase:
+          name: mongodb-atlas
+          property: connectionString
+    plan: free
+    numInstances: 1
+    regions: ["oregon"]
+    healthCheckPath: /api/companies
+    autoDeploy: true
+
+databases:
+  - name: mongodb-atlas
+    databaseName: companies-directory
+    user: render
+    plan: free
+    provider: mongodb-atlas
+    teamId: your-mongodb-atlas-team-id
+    region: oregon
+    ipWhitelist:
+      - ip: 0.0.0.0/0
+        comment: Allow all IPs (for development)
