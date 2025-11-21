@@ -1,16 +1,6 @@
 # Companies Directory - Backend
 
-A RESTful API for the Companies Directory application, built with Node.js, Express, and MongoDB. This backend provides endpoints for managing company data, including CRUD operations and advanced filtering.
-
-## Features
-
-- RESTful API design
-- MongoDB database integration
-- Advanced filtering and search capabilities
-- Pagination support
-- Error handling and input validation
-- Environment-based configuration
-- CORS support
+A simple RESTful API for the Companies Directory application, built with Node.js, Express, and MongoDB. This backend provides a read-only endpoint for retrieving company data.
 
 ## Prerequisites
 
@@ -64,68 +54,32 @@ This will create sample companies with realistic data for testing and developmen
 #### Get All Companies
 - **URL**: `/companies`
 - **Method**: `GET`
-- **Query Parameters**:
-  - `page` (optional): Page number (default: 1)
-  - `limit` (optional): Items per page (default: 12)
-  - `industry` (optional): Filter by industry
-  - `companySize` (optional): Filter by company size
-  - `fundingStage` (optional): Filter by funding stage
-  - `companyType` (optional): Filter by company type
-  - `locationId` (optional): Filter by location ID
-  - `search` (optional): Search query (searches name, description, industry, etc.)
-  - `sort` (optional): Sort field (e.g., `name`, `-foundedYear` for descending)
-
-#### Get Single Company
-- **URL**: `/companies/:id`
-- **Method**: `GET`
-- **URL Parameters**:
-  - `id`: Company ID
-
-#### Create Company
-- **URL**: `/companies`
-- **Method**: `POST`
-- **Request Body**:
+- **Description**: Retrieves a list of all companies
+- **Response**:
   ```json
-  {
-    "name": "Company Name",
-    "description": "Company description",
-    "location": "City, Country",
-    "locationId": "city-country",
-    "industry": "Industry",
-    "companySize": "1-10",
-    "fundingStage": "Seed",
-    "fundingAmount": 1000000,
-    "employeeCount": 5,
-    "foundedYear": 2020,
-    "website": "https://example.com",
-    "technologies": ["React", "Node.js"]
-  }
+  [
+    {
+      "_id": "company_id",
+      "name": "Company Name",
+      "description": "Company description",
+      "location": "City, Country",
+      "industry": "Industry",
+      "companySize": "1-10",
+      "foundedYear": 2020,
+      "website": "https://example.com"
+    },
+    ...
+  ]
   ```
-
-#### Update Company
-- **URL**: `/companies/:id`
-- **Method**: `PUT`
-- **URL Parameters**:
-  - `id`: Company ID
-- **Request Body**: Same as Create Company
-
-#### Delete Company
-- **URL**: `/companies/:id`
-- **Method**: `DELETE`
-- **URL Parameters**:
-  - `id`: Company ID
+- **Error Responses**:
+  - `500` - Server error
 
 ## Project Structure
 
 ```
 backend/
-├── config/         # Configuration files
-├── controllers/    # Route controllers
 ├── models/         # Mongoose models
 ├── routes/         # API routes
-├── seed/           # Database seed data
-├── utils/          # Utility functions
-├── app.js          # Express application
 ├── server.js       # Server entry point
 └── seed.js         # Database seeder
 ```
@@ -136,9 +90,6 @@ backend/
 - Express.js
 - MongoDB with Mongoose
 - dotenv (for environment variables)
-- CORS
-- Helmet (security headers)
-- Morgan (HTTP request logger)
 
 ## Environment Variables
 
@@ -151,23 +102,7 @@ backend/
 The API returns appropriate HTTP status codes and JSON responses for different scenarios:
 
 - `200 OK`: Successful request
-- `201 Created`: Resource created successfully
-- `400 Bad Request`: Invalid request data
-- `404 Not Found`: Resource not found
 - `500 Internal Server Error`: Server error
-
-## Contributing
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-- `DELETE /api/companies/:id` - Delete a company
 
 ## Development
 

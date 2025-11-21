@@ -149,7 +149,7 @@ const seedDatabase = async () => {
 
     // Generate and insert companies
     const companies = [];
-    for (let i = 0; i < 100; i++) {
+    for (let i = 0; i < 1000; i++) {
       companies.push(generateCompany());
     }
 
